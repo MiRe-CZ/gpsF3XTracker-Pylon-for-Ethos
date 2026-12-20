@@ -1,6 +1,6 @@
 Do you fly also slope races (F3F)? Then try the GPS F3X Tracker for Ethos! See https://github.com/MiRe-CZ/gpsF3XTracker-for-Ethos
 
-# GPS F3X Tracker Pylon-racing for Ethos Version 1.2
+# GPS F3X Tracker Pylon-racing for Ethos Version 1.3
 
 ### Installation guide and user manual
 
@@ -16,9 +16,10 @@ Do you fly also slope races (F3F)? Then try the GPS F3X Tracker for Ethos! See h
 9. [Logging](#Logging)
 10. [Flight position correction](#Flight_position_correction)
 11. [Management of course direction difference](#Management_of_course_direction_difference)
-12. [Change log](#Changelog)
-13. [Development plan](#Developmentplan)
-14. [License](#License)
+12. [Coexistence with the Tracker F3F/F3B](#Coexistence_with_TrackerF3F/F3B)
+14. [Change log](#Changelog)
+15. [Development plan](#Developmentplan)
+16. [License](#License)
 
 <a name="GeneralDescription"></a>
 ## 1. General Description
@@ -237,9 +238,9 @@ You can set the Flight correction factor manually or you can set its best value 
 	<img width="393" alt="image" src="https://github.com/user-attachments/assets/5b9366b1-de47-44a1-8c0d-a8e72fdd5364" />
 
 - Change of value is in the Tracker accepted only during status "waiting for start...". However value of the source can be changed anytime and the Tracker will accept it when goes again into the status "waiting for start..."!
-- Change of value is announced by voice, be patient as Ethos chains voice messages
+- Change of value is announced by voice message. To mitigate overloading of Ethos voice system, announcement of a new value happens only after 0.3s from its last change
 - Last value is stored in the item "Flight correction factor", you can see it in the operation widget
-- After landing configure the item "Flight correction factor management" as empty – in this way you will fix the found best value of the correction factor.   It is expected to use this function only when a new model is configured or its hardware (sensors, receiver) has changed, so the "Flight correction factor management" configuration item is not mandatory and should stay generally empty to avoid unexpected change of the correction factor!
+- It is expected to use this function only when a new model is configured or its hardware (sensors, receiver) has changed. Configuration item "Flight correction factor management" is not permanent, so it will be empty after Ethos restarting – in this way the found best value of the correction factor will be fixed and unexpected change of the correction factor is avoided
 
 <a name="Management_of_course_direction_difference"></a>
 ## 11. Management of course direction difference
@@ -260,8 +261,15 @@ Notes:
 - if the “Course direction difference management” source changes its value after start of a “Live Position & Direction” event, the event is canceled and it goes into "waiting for start…" status
 - it is expected management of course direction will be used only rarely for previously unknown sites or for testing, so the “Course direction difference management” configuration item is not mandatory and should stay generally empty to avoid unexpected change of the course direction!
 
+<a name="Coexistence_with_TrackerF3F/F3B"></a>
+## 12. Coexistence with the Tracker F3F/F3B
+The Tracker Pylon from version 1.3 can run with the Tracker F3F/F3B on one transmitter (= with created widgets) with consideration of the following points:
+- The Lock GPS Home position switch can be configured the same for both systems
+- The Start race switch should be configured different for each system
+- The fine tuning items (Course direction difference, Flight position correction) can be used the same, however their relevant management configuration items should be configured only  when needed to avoid unexpected change
+
 <a name="Changelog"></a>
-## 12. Change log
+## 13. Change log
 V1.1:
 - only lap number without lap time is announced to mitigate delay in indication of reaching pylon 1
 
@@ -269,12 +277,16 @@ V1.2:
 - support of standard 3 pylon courses
 - support of start sequence initiated by the Start race switch or by crossing the start/finish line
 
+V1.3:
+- support for coexistence of both Tracker (F3F/F3B) and Tracker Pylon systems on one transmitter
+- change in management of the correction factor and course direction difference - announcement of a new value happens only after 0.3s from its last change
+
 <a name="Developmentplan"></a>
-## 13. Development plan
+## 14. Development plan
 It is probable there will be necessary to change or enhance some parts. Do not hesitate to comment and come with ideas, preferably via an Issue in the GitHub repository (New issue gpsF3XTracker-Pylon-for-Ethos)
 
 <a name="License"></a>
-## 14. License
+## 15. License
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
